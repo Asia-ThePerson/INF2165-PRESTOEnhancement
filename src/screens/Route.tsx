@@ -108,7 +108,6 @@ export function Step({ n }: { n: number }) {
           <PauseTile id={pp.id} /><span className="grow"><b>Nearest Pause Point {pp.id} · {pp.name}</b><br /><span className="small muted">{pp.walk}{pp.caveat ? ' · ' + pp.caveat : ''}</span></span><Icon.chevron />
         </button>
         {n === 2 && <button className="link" onClick={() => go('/')}>Leave the guide (keeps your place)</button>}
-        {n === 3 && <button className="btn dashed" onClick={() => { set({ routeChanged: true, routeChangedSeen: false }); go('/union/route/ttc-to-go/step/4'); }}>Demo: construction changes Step 4 ▸</button>}
         <div className="row" style={{ marginTop: 6 }}><button className="btn ghost" onClick={prev}>Back</button><button className="btn" onClick={next}>{n === 5 ? 'Done' : 'Next'}</button></div>
       </main></div>
       <TabBar />

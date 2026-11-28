@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StoreProvider, useStore } from './store';
 import { go, useRoute } from './router';
 import { StatusBar } from './components/ui';
-import { DemoPanel } from './components/DemoPanel';
+import { MobilePanel, Mode, ModeBar, SidePanel, StartScreen, TRY_STATE } from './components/DemoPanel';
 import { Home, Pay, Notifications } from './screens/Home';
 import { Intro, ListView, MapScreen } from './screens/MapScreens';
 import { RouteOverview, RoutePicker, Step } from './screens/Route';
@@ -17,6 +17,7 @@ function Screen() {
   // QR deep links: #/union?zone=york
   useEffect(() => { const z = query.get('zone'); if (z && z !== s.zone) set({ zone: z, introDone: true }); }, [query.toString()]);
   useEffect(() => { document.querySelector('.scroll')?.scrollTo?.(0, 0); }, [path]);
+  if (ENTRY[path]) return null;
   if (path === '/') return <Home />;
   if (path === '/pay') return <Pay />;
   if (path === '/notifications') return <Notifications />;
@@ -62,21 +63,55 @@ function Announcer() {
   </>;
 }
 
+const MODE_KEY = 'at-union-mode';
+const ENTRY: Record<string, Mode> = { '/start': 'start', '/present': 'present', '/try': 'try' };
+
+/** Which mode to open in: an entry link (#/start, #/present, #/try) wins; then the mode used earlier in
+ *  this tab; then the main link shows the start screen and any other deep link (QR) opens Try it yourself. */
+function initialMode(): Mode {
+  const raw = window.location.hash.replace(/^#/, '');
+  const path = raw.split('?')[0] || '/';
+  if (ENTRY[path]) return ENTRY[path];
+  try { const m = sessionStorage.getItem(MODE_KEY) as Mode | null; if (m === 'present' || m === 'try') return m; } catch { /* storage blocked */ }
+  return path === '/' ? 'start' : 'try';
+}
+
 function Shell() {
-  const { path } = useRoute();
-  const [demoOpen, setDemoOpen] = useState(false);
+  const { path, query } = useRoute();
+  const { set, reset } = useStore();
+  const [mode, setModeState] = useState<Mode>(initialMode);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const enter = (m: Mode, keepPath = false) => {
+    setModeState(m);
+    try { if (m === 'start') sessionStorage.removeItem(MODE_KEY); else sessionStorage.setItem(MODE_KEY, m); } catch { /* storage blocked */ }
+    if (m === 'start') return;
+    reset();
+    if (m === 'try') { const { zone, ...rest } = TRY_STATE; set(keepPath && query.get('zone') ? rest : TRY_STATE); }
+    if (!keepPath) go('/');
+  };
+  // Entry links, both on first load and when typed later.
+  useEffect(() => { if (ENTRY[path]) enter(ENTRY[path]); }, [path]);
+  // First load on a normal or QR link in Try it yourself: set up Sam's trip but keep the link's screen.
+  useEffect(() => { if (!ENTRY[path] && mode === 'try') enter('try', true); }, []);
+  const setMode = (m: Mode) => go('/' + m);
+  const onReset = () => go('/' + mode);
+
+  if (mode === 'start') return <div className="start-page"><StartScreen setMode={setMode} /></div>;
   return (
-    <div className="stage">
-      <div className="phone">
-        <div className="screen">
-          {path !== '/lock' && <StatusBar />}
-          <Screen />
-          <button className="mobile-demo" onClick={() => setDemoOpen(true)}>Demo</button>
-          {demoOpen && <DemoPanel mobile onClose={() => setDemoOpen(false)} />}
+    <div className="app-page">
+      <ModeBar mode={mode} setMode={setMode} onReset={onReset} />
+      <div className="stage">
+        <SidePanel mode={mode} side="left" />
+        <div className="phone">
+          <div className="screen">
+            {path !== '/lock' && <StatusBar />}
+            <Screen />
+            <MobilePanel mode={mode} open={panelOpen} setOpen={setPanelOpen} setMode={setMode} onReset={onReset} />
+          </div>
         </div>
+        <SidePanel mode={mode} side="right" />
+        <Announcer />
       </div>
-      <DemoPanel />
-      <Announcer />
     </div>
   );
 }

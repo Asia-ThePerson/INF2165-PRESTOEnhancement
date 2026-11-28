@@ -86,7 +86,6 @@ export function Home() {
               <div className="row small"><b>Nov 25</b><span className="grow">TTC · Union</span><span className="muted">$3.30</span></div>
               <div className="row small"><b>Nov 25</b><span className="grow">GO · Union to Exhibition</span><span className="muted">Transfer</span></div>
             </section>
-            <button className="btn dashed" onClick={() => set({ tappedOn: true, step: 0, bannerDismissed: false })}>Demo: tap on at Union</button>
           </>
         )}
       </main></div>

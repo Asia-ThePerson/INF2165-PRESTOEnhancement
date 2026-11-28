@@ -77,8 +77,6 @@ export function UpdatesScreen() {
         )}
         {step === 4 && <p className="small muted" style={{ margin: 0 }}>This update was only spoken on the PA. The app shows it anyway, and it stays until the train leaves.</p>}
         <button className="link" onClick={() => go('/union/updates/all')}>All updates and Listen</button>
-        {s.tappedOn && s.step < 4 && <button className="btn dashed" onClick={() => set({ step: s.step + 1 })}>Demo: play next station event ▸</button>}
-        {s.tappedOn && s.step === 3 && <button className="btn dashed" onClick={() => { set({ step: 4 }); go('/lock'); }}>Demo: phone in pocket at 17:37 ▸</button>}
       </main></div>
       <TabBar />
       {s.tappedOn && <DemoTag />}

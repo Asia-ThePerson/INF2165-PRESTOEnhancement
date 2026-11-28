@@ -26,11 +26,17 @@ on the three issues autistic riders named most: **noise, crowding and sudden cha
 
 ## Try it
 
-- **Laptop:** the phone sits in a frame with a **Presenter** panel beside it. Step through Sam's
-  17:28 → 17:37 trip, toggle whether the station screen caught the platform change, trigger the
-  Step 4 construction change, jump to the lock screen, or reset.
-- **Phone:** the app fills the screen; the small **Demo** button opens the same controls.
-- **QR deep links:** `#/union?zone=york`, `#/union/route/ttc-to-go?step=1`.
+The site opens on a start screen with two modes. In both, every screen in the phone works when you tap it.
+
+- **Presentation** (for the showcase): the app plus a **Station events** panel. Play Sam's 17:28 → 17:37
+  trip one event at a time (tap-on, track posts soon, Track 9, platform change, then construction at
+  Step 4). Presenter options: whether the station screen caught the change, and the phone lock screen.
+  Nothing plays by itself.
+- **Try it yourself** (for classmates): the app plus shortcuts to Home, Map, Union guide, Route, Updates
+  and Pause Points. Sam's trip is paused at 17:37, after the platform change, so every feature has content.
+- **On a phone** the panels open from a small button in the corner (Events or Go to).
+- **Links:** `#/start` start screen, `#/present` Presentation, `#/try` Try it yourself (use this for the
+  showcase QR code). Station deep links such as `#/union?zone=york` open Try it yourself.
 
 Sam is a composite persona built from our research, not a real participant.
 
@@ -64,7 +70,7 @@ src/
   components/
     ui.tsx              ZoneBadge, LineBadge, PauseTile, StatusTag, Sheet, TabBar, …
     StationMap.tsx      inline SVG map drawn from station.json coordinates
-    DemoPanel.tsx       presenter controls
+    DemoPanel.tsx       start screen, mode bar, Station events (Presentation), feature shortcuts (Try it yourself)
   screens/              Home, Map + List, Route + Steps, Updates, Help, Settings
 docs/                   research summary, physical system, spec, tokens, accessibility, evaluation, demo script
 data/                   original data files (copied into src/data)
