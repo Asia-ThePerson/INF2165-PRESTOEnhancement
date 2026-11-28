@@ -20,7 +20,6 @@ How to use:
 | `docs/06-evaluation-plan.md` | Parity test, automated a11y, scenario tasks T1–T6, expert review, limitations |
 | `docs/07-demo-scenario.md` | Persona, timed event script for `/demo`, pitch structure |
 | `docs/OPEN_QUESTIONS.md` | Decisions the team still owes |
-| `docs/genai-log.md` | Running log for the GenAI submission |
 | `data/station.json` | Geometry (Figma coordinates), zones, lines, Pause Points, measurements, routes |
 | `data/announcements.json` | Sample announcements + demo timeline (4 languages for key strings) |
 | `data/tokens.json` | Design tokens |

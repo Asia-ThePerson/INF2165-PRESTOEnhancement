@@ -71,4 +71,4 @@ npm run build
 
 ## Generative AI log (required for submission)
 
-The course requires `[group#]_[tutorial#]_genAI.pdf` summarizing prompts and what we used. After each working session, append to `docs/genai-log.md`: date, the prompt (summarized), what Claude Code produced, and what the team kept, changed or discarded. Keep it factual and short.
+The course requires `[group#]_[tutorial#]_genAI.pdf` summarizing prompts and what we used. The team keeps that log outside this repository; do not add it here.

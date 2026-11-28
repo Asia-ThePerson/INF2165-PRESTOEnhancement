@@ -11,7 +11,7 @@ Before building, reply with:
 3. The component list and folder structure you'll use, named after the physical things they mirror.
 Then wait for my go-ahead.
 
-Build in phases. At the end of each phase, run the tests, paste the real numbers (tests passed, axe violations, Lighthouse score), commit, append to docs/genai-log.md, and stop for review.
+Build in phases. At the end of each phase, run the tests, paste the real numbers (tests passed, axe violations, Lighthouse score), commit, and stop for review.
 
 Phase 1 · Foundations. Vite + React + TS. Generate CSS variables from data/tokens.json. Typed loaders for station.json and announcements.json. Write tests/parity.test.ts, scripts/contrast.ts, scripts/cvd.ts and scripts/readability.ts FIRST, so they fail before the UI exists.
 Phase 2 · PRESTO shell. Recreate the Card Details screen and the Notifications screen closely enough to read as PRESTO (see reference/presto-current), with the new "AT UNION STATION" section and the new notification group. Phone frame 390×844 on desktop.
