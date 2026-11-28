@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "note": "SAMPLE data for the prototype and demo. Times are samples, not real departures. Always show 'Demo · sample times' in demo mode.",
+    "languages": [
+      "en",
+      "fr",
+      "es",
+      "zh"
+    ]
+  },
+  "myTrainDefault": {
+    "line": "GO",
+    "route": "Lakeshore West",
+    "departs": "17:42",
+    "sample": true
+  },
+  "demoScenario": [
+    {
+      "t": "17:28",
+      "type": "tap-on",
+      "zone": "promenade",
+      "decisionPoint": 1,
+      "notification": {
+        "en": "You tapped on at Union. Open the Union guide?"
+      }
+    },
+    {
+      "t": "17:29",
+      "type": "rider-action",
+      "action": "choose-destination",
+      "line": "GO"
+    },
+    {
+      "t": "17:30",
+      "type": "rider-action",
+      "action": "route-step",
+      "step": 2
+    },
+    {
+      "t": "17:31",
+      "type": "announcement",
+      "id": "a1",
+      "kind": "track-countdown",
+      "line": "GO",
+      "route": "Lakeshore West",
+      "departs": "17:42",
+      "announcedAt": "17:31",
+      "shownAt": "17:31",
+      "trackPostsAt": "17:35",
+      "text": {
+        "en": "Lakeshore West 17:42. Track posts in about 4 minutes.",
+        "fr": "Lakeshore West 17 h 42. La voie sera affichée dans environ 4 minutes.",
+        "es": "Lakeshore West 17:42. El andén se anunciará en unos 4 minutos.",
+        "zh": "Lakeshore West 17:42。约 4 分钟后公布站台。"
+      },
+      "hint": {
+        "en": "The stairs get busy after posting. You could wait at C, by GO Tickets, under 1 min from the stairs."
+      },
+      "suggestPausePoint": "C"
+    },
+    {
+      "t": "17:32",
+      "type": "rider-action",
+      "action": "open-need-a-pause"
+    },
+    {
+      "t": "17:35",
+      "type": "announcement",
+      "id": "a2",
+      "kind": "track",
+      "line": "GO",
+      "route": "Lakeshore West",
+      "departs": "17:42",
+      "track": 9,
+      "announcedAt": "17:35",
+      "shownAt": "17:35",
+      "text": {
+        "en": "Lakeshore West 17:42 is on Track 9.",
+        "fr": "Lakeshore West 17 h 42 est à la voie 9.",
+        "es": "Lakeshore West 17:42 sale del andén 9.",
+        "zh": "Lakeshore West 17:42 在 9 号站台。"
+      }
+    },
+    {
+      "t": "17:36",
+      "type": "announcement",
+      "id": "a3",
+      "kind": "delay",
+      "line": "GO",
+      "route": "Milton",
+      "departs": "17:40",
+      "announcedAt": "17:36",
+      "shownAt": "17:36",
+      "text": {
+        "en": "Milton 17:40 is delayed about 5 minutes."
+      }
+    },
+    {
+      "t": "17:37",
+      "type": "announcement",
+      "id": "a4",
+      "kind": "platform-change",
+      "line": "GO",
+      "route": "Lakeshore West",
+      "departs": "17:42",
+      "track": 7,
+      "previousTrack": 9,
+      "announcedAt": "17:37",
+      "shownAt": null,
+      "stationScreenUpdated": false,
+      "text": {
+        "en": "Platform change. Lakeshore West 17:42. Now Track 7.",
+        "fr": "Changement de voie. Lakeshore West 17 h 42. Maintenant voie 7.",
+        "es": "Cambio de andén. Lakeshore West 17:42. Ahora andén 7.",
+        "zh": "站台变更。Lakeshore West 17:42。现在为 7 号站台。"
+      },
+      "_why": "Demonstrates the audio-only barrier we measured (36 updates not on a screen within 60 s). The app shows it regardless and labels 'Not shown on station screens'."
+    },
+    {
+      "t": "17:38",
+      "type": "rider-action",
+      "action": "route-step",
+      "step": 4
+    },
+    {
+      "t": "17:42",
+      "type": "departure",
+      "line": "GO",
+      "route": "Lakeshore West",
+      "clears": [
+        "a1",
+        "a2",
+        "a4"
+      ]
+    }
+  ]
+}

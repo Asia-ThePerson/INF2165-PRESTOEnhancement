@@ -1,0 +1,11 @@
+# Render Blueprint: a free static site. Connect this repo in Render and it builds automatically.
+services:
+  - type: web
+    name: at-union-prototype
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

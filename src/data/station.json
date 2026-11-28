@@ -1,0 +1,816 @@
+{
+  "_meta": {
+    "source": "Group 9 Figma (PL1 frame 1:7 coordinates, PA1 Pause Points, PV1 walkthrough, PV2 sensory map) and Research Report Oct 28 2026",
+    "coordinateSystem": "viewBox 0 0 1404 760, schematic, not to scale, levels overlaid (lower concourse + street level + SkyWalk)",
+    "observedOn": "2026-10-26 (Monday)",
+    "accuracy": "All positions approximate. Pause Point seats to be confirmed on site.",
+    "rule": "Do not add measurements that are not here. Null = not observed."
+  },
+  "lineOrder": [
+    "GO",
+    "UP",
+    "TTC"
+  ],
+  "lines": [
+    {
+      "id": "GO",
+      "word": "Trains",
+      "operator": "GO Transit",
+      "colorToken": "line-go",
+      "endTile": {
+        "label": "GO ends here",
+        "sub": "Tracks 8–15",
+        "x": 524,
+        "y": 552,
+        "w": 120,
+        "h": 54
+      },
+      "segments": [
+        [
+          [
+            632,
+            50
+          ],
+          [
+            632,
+            306
+          ],
+          [
+            510,
+            306
+          ]
+        ],
+        [
+          [
+            456,
+            306
+          ],
+          [
+            229,
+            306
+          ],
+          [
+            229,
+            366
+          ],
+          [
+            186,
+            366
+          ]
+        ],
+        [
+          [
+            473,
+            341
+          ],
+          [
+            473,
+            550
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "UP",
+      "word": "Airport",
+      "operator": "UP Express",
+      "colorToken": "line-up",
+      "endTile": {
+        "label": "UP ends here",
+        "sub": "SkyWalk",
+        "x": 14,
+        "y": 312,
+        "w": 150,
+        "h": 30
+      },
+      "segments": [
+        [
+          [
+            641,
+            50
+          ],
+          [
+            641,
+            316
+          ],
+          [
+            510,
+            316
+          ]
+        ],
+        [
+          [
+            456,
+            316
+          ],
+          [
+            239,
+            316
+          ],
+          [
+            239,
+            376
+          ],
+          [
+            186,
+            376
+          ]
+        ],
+        [
+          [
+            483,
+            341
+          ],
+          [
+            483,
+            550
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "TTC",
+      "word": "Subway",
+      "operator": "TTC Line 1",
+      "colorToken": "line-ttc",
+      "endTile": {
+        "label": "TTC ends here",
+        "sub": "Line 1",
+        "x": 670,
+        "y": 60,
+        "w": 170,
+        "h": 30
+      },
+      "segments": [
+        [
+          [
+            650,
+            50
+          ],
+          [
+            650,
+            325
+          ],
+          [
+            510,
+            325
+          ]
+        ],
+        [
+          [
+            456,
+            325
+          ],
+          [
+            248,
+            325
+          ],
+          [
+            248,
+            386
+          ],
+          [
+            186,
+            386
+          ]
+        ],
+        [
+          [
+            493,
+            341
+          ],
+          [
+            493,
+            550
+          ]
+        ]
+      ]
+    }
+  ],
+  "junction": {
+    "id": "J",
+    "label": "J",
+    "x": 456,
+    "y": 289,
+    "w": 54,
+    "h": 52,
+    "description": "Junction tile above the York stairs: the one true decision point on both observed trips. All three badges with arrows; overhead sign repeats them.",
+    "overheadSign": [
+      "GO ahead ↑",
+      "← UP",
+      "P calm →"
+    ]
+  },
+  "calmLines": [
+    {
+      "to": "C",
+      "points": [
+        [
+          466,
+          450
+        ],
+        [
+          336,
+          450
+        ]
+      ],
+      "source": "PL1 (Calm line · York)"
+    },
+    {
+      "to": "D",
+      "points": [
+        [
+          360,
+          298
+        ],
+        [
+          360,
+          250
+        ]
+      ],
+      "source": "PL1 (Calm line · West)"
+    },
+    {
+      "to": "A",
+      "points": [
+        [
+          660,
+          300
+        ],
+        [
+          1165,
+          300
+        ],
+        [
+          1165,
+          315
+        ]
+      ],
+      "source": "APPROXIMATE, not drawn in PL1. Confirm."
+    },
+    {
+      "to": "B",
+      "points": [
+        [
+          660,
+          300
+        ],
+        [
+          1210,
+          300
+        ],
+        [
+          1210,
+          360
+        ]
+      ],
+      "source": "APPROXIMATE, not drawn in PL1. Confirm."
+    },
+    {
+      "to": "E",
+      "points": [
+        [
+          641,
+          250
+        ],
+        [
+          770,
+          250
+        ]
+      ],
+      "source": "APPROXIMATE, not drawn in PL1. Confirm."
+    }
+  ],
+  "areas": [
+    {
+      "id": "west-wing",
+      "name": "West Wing",
+      "level": "street",
+      "x": 267,
+      "y": 105,
+      "w": 246,
+      "h": 180
+    },
+    {
+      "id": "great-hall",
+      "name": "Great Hall",
+      "level": "street",
+      "x": 522,
+      "y": 105,
+      "w": 456,
+      "h": 180
+    },
+    {
+      "id": "east-wing",
+      "name": "East Wing",
+      "level": "street",
+      "x": 987,
+      "y": 105,
+      "w": 246,
+      "h": 180
+    },
+    {
+      "id": "via",
+      "name": "VIA Concourse",
+      "level": "lower",
+      "zoned": false,
+      "note": "Keeps its own signs. Not observed.",
+      "x": 611,
+      "y": 344,
+      "w": 277,
+      "h": 316
+    },
+    {
+      "id": "skywalk",
+      "name": "SkyWalk",
+      "level": "skywalk",
+      "zoned": false,
+      "note": "No screens in the walkway.",
+      "x": 0,
+      "y": 356,
+      "w": 180,
+      "h": 40
+    },
+    {
+      "id": "front-street",
+      "name": "Front Street",
+      "level": "street-outside",
+      "x": 0,
+      "y": 6,
+      "w": 1404,
+      "h": 44
+    },
+    {
+      "id": "ttc-entrance",
+      "name": "TTC Line 1",
+      "level": "street",
+      "x": 570,
+      "y": 8,
+      "w": 143,
+      "h": 40
+    }
+  ],
+  "zones": [
+    {
+      "id": "promenade",
+      "name": "Front St Promenade",
+      "short": "Promenade",
+      "symbol": "triangle",
+      "colorToken": "zone-promenade",
+      "x": 266,
+      "y": 293,
+      "w": 967,
+      "h": 43,
+      "observed": true,
+      "nearestPausePoint": "B"
+    },
+    {
+      "id": "york",
+      "name": "York Concourse",
+      "short": "York",
+      "symbol": "circle",
+      "colorToken": "zone-york",
+      "x": 266,
+      "y": 344,
+      "w": 334,
+      "h": 316,
+      "observed": true,
+      "nearestPausePoint": "C"
+    },
+    {
+      "id": "bay",
+      "name": "Bay Concourse",
+      "short": "Bay",
+      "symbol": "square",
+      "colorToken": "zone-bay",
+      "x": 899,
+      "y": 344,
+      "w": 334,
+      "h": 316,
+      "observed": false,
+      "nearestPausePoint": "B",
+      "note": "Not observed. Extend lines once observed."
+    },
+    {
+      "id": "bremner",
+      "name": "Bremner Concourse",
+      "short": "Bremner",
+      "symbol": "hexagon",
+      "colorToken": "zone-bremner",
+      "x": 266,
+      "y": 668,
+      "w": 967,
+      "h": 75,
+      "observed": false,
+      "nearestPausePoint": null,
+      "note": "Not observed. Level to confirm."
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stairs-york",
+      "label": "Stairs to tracks 8–15",
+      "x": 450,
+      "y": 560,
+      "w": 66,
+      "h": 44
+    },
+    {
+      "id": "stairs-via",
+      "x": 779,
+      "y": 558,
+      "w": 67,
+      "h": 42
+    },
+    {
+      "id": "stairs-bay",
+      "x": 984,
+      "y": 552,
+      "w": 66,
+      "h": 48
+    }
+  ],
+  "decisionPoints": [
+    {
+      "id": 1,
+      "name": "TTC exit (Front & Bay)",
+      "x": 641,
+      "y": 70,
+      "zone": null,
+      "measurements": {
+        "avgDbaRange": [
+          69.4,
+          70.1
+        ],
+        "peakDba": 93.3,
+        "signSystems": "7–12",
+        "walkToQuiet": "about 0.5 min",
+        "audioOnlyUpdates": "0"
+      },
+      "nearestPausePoint": "A",
+      "notes": [
+        "Visible police presence at PM peak (report §2.3)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Front St Promenade",
+      "x": 560,
+      "y": 314,
+      "zone": "promenade",
+      "measurements": {
+        "avgDbaRange": [
+          67.9,
+          69.8
+        ],
+        "peakDba": 100.5,
+        "signSystems": "25",
+        "walkToQuiet": "0.5–1 min",
+        "audioOnlyUpdates": "0"
+      },
+      "crowding": {
+        "peakPeople": 242,
+        "zoneM2": 16,
+        "perM2": 15.1,
+        "when": "PM peak"
+      },
+      "nearestPausePoint": "B",
+      "sensoryLabels": [
+        "Peak 100.5 dBA, even off-peak",
+        "Busiest: 242 people in 16 m² (PM peak)",
+        "No clear path during surges"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "York Concourse boards",
+      "x": 483,
+      "y": 450,
+      "zone": "york",
+      "measurements": {
+        "avgDbaRange": [
+          65.9,
+          67.7
+        ],
+        "peakDba": 85,
+        "signSystems": "27–45",
+        "walkToQuiet": "0.7–0.9 min",
+        "audioOnlyUpdates": "0–8"
+      },
+      "crowding": {
+        "surgePeople": 124,
+        "zoneM2": 16,
+        "when": "PM peak, after GO departures were announced"
+      },
+      "nearestPausePoint": "C",
+      "sensoryLabels": [
+        "Up to 45 sign systems in view (PM peak)",
+        "Surge: 124 people after a track posts",
+        "Boards: 8 audio-only updates (off-peak)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Stairs to platform",
+      "x": 483,
+      "y": 580,
+      "zone": "york",
+      "measurements": {
+        "avgDbaRange": [
+          77.2,
+          77.6
+        ],
+        "peakDba": 97.6,
+        "signSystems": "18–28",
+        "walkToQuiet": "about 1 min",
+        "audioOnlyUpdates": "8–15"
+      },
+      "nearestPausePoint": "C",
+      "sensoryLabels": [
+        "Stairs: consistently the loudest point",
+        "Stairs: 15 audio-only updates (PM peak)"
+      ],
+      "mostAffected": true
+    },
+    {
+      "id": 5,
+      "name": "SkyWalk / UP Express",
+      "x": 90,
+      "y": 376,
+      "zone": null,
+      "measurements": {
+        "avgDbaRange": [
+          63.5,
+          64.0
+        ],
+        "peakDba": 86,
+        "signSystems": "13",
+        "walkToQuiet": "3 min",
+        "audioOnlyUpdates": "0–5"
+      },
+      "nearestPausePoint": "D",
+      "sensoryLabels": [
+        "No screens in the walkway",
+        "5 audio-only updates (AM peak)"
+      ]
+    }
+  ],
+  "measurementNote": "Ranges cover the off-peak and peak sessions. Every decision point averaged above 60 dBA; every quieter spot measured below 60 dBA in both sessions.",
+  "sessions": [
+    {
+      "session": 1,
+      "point": 5,
+      "window": "AM peak",
+      "paUpdates": 5,
+      "audioOnly": 5
+    },
+    {
+      "session": 4,
+      "point": 3,
+      "window": "Off-peak",
+      "paUpdates": 8,
+      "audioOnly": 8
+    },
+    {
+      "session": 5,
+      "point": 4,
+      "window": "Off-peak",
+      "paUpdates": 9,
+      "audioOnly": 8
+    },
+    {
+      "session": 10,
+      "point": 4,
+      "window": "PM peak",
+      "paUpdates": 15,
+      "audioOnly": 15
+    },
+    {
+      "_note": "Only sessions with audio-only updates are listed. Full per-session data is in the team's observation log (SharePoint). Export to data/observations.csv to enable AM/off-peak/PM filters for noise and crowds."
+    }
+  ],
+  "thresholds": {
+    "noiseAvgDba": 70,
+    "noisePeakDba": 85,
+    "crowdPerM2": 1.08,
+    "signSystems": 3,
+    "audioToScreenSeconds": 60,
+    "quietDba": 60,
+    "quietWalkMinutes": 5,
+    "_crowdNote": "Fruin, Pedestrian Planning and Design. Based on non-disabled bodies: a floor, not a ceiling, for autistic riders (SME review, Nov 28)."
+  },
+  "pausePoints": [
+    {
+      "id": "A",
+      "name": "Front & Bay entrance",
+      "detail": "Near the Golden Bull",
+      "status": "proposed",
+      "x": 1185,
+      "y": 315,
+      "walk": "about 0.5 min from the TTC exit",
+      "seating": "informal",
+      "staffInSight": "security guard at peak; no staff seen off-peak",
+      "under60dba": true,
+      "caveat": null
+    },
+    {
+      "id": "B",
+      "name": "Bay St side entrance",
+      "detail": "Off the Front St Promenade",
+      "status": "under-assessment",
+      "x": 1230,
+      "y": 360,
+      "walk": "0.5–1 min",
+      "seating": "ledges riders already sit on",
+      "staffInSight": "unknown",
+      "under60dba": true,
+      "caveat": "Strong smell noted. Under assessment."
+    },
+    {
+      "id": "C",
+      "name": "York Concourse, by GO Tickets",
+      "detail": "Near customer service; last stop before the stairs",
+      "status": "proposed",
+      "x": 316,
+      "y": 450,
+      "walk": "under 1 min from the boards, about 1 min from the stairs",
+      "seating": "proposed",
+      "staffInSight": "yes",
+      "under60dba": true,
+      "caveat": null
+    },
+    {
+      "id": "D",
+      "name": "West Wing",
+      "detail": "Near the SkyWalk (GO to UP Express)",
+      "status": "proposed",
+      "x": 360,
+      "y": 230,
+      "walk": "about 3 min (longest)",
+      "seating": "removed; proposed to restore",
+      "staffInSight": "unknown",
+      "under60dba": true,
+      "caveat": null
+    },
+    {
+      "id": "E",
+      "name": "Great Hall",
+      "detail": "Existing quiet zone",
+      "status": "existing",
+      "x": 750,
+      "y": 248,
+      "walk": null,
+      "seating": "existing",
+      "staffInSight": "unknown",
+      "under60dba": true,
+      "caveat": null
+    }
+  ],
+  "routes": [
+    {
+      "id": "ttc-to-go",
+      "title": "TTC Line 1 to GO trains",
+      "destinationLine": "GO",
+      "photosTaken": "2026-10-26",
+      "walkTime": null,
+      "conditions": [
+        "Crowded at the PM peak",
+        "Loud at the stairs"
+      ],
+      "pausePoints": [
+        "A",
+        "B",
+        "C"
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "decisionPoint": 1,
+          "title": "TTC Line 1 exit",
+          "instruction": "Follow the GO signs on the exit doors and cross the Front Street Promenade.",
+          "lookFor": "↑ UP · GO · VIA · PATH above the exit doors",
+          "chip": null,
+          "nearestPausePoint": "A",
+          "photo": "step1_photo.jpg",
+          "sign": "step1_sign.jpg",
+          "qr": "/union/route/ttc-to-go?step=1",
+          "changed": null
+        },
+        {
+          "n": 2,
+          "decisionPoint": 2,
+          "title": "Front St Promenade",
+          "instruction": "Look for the GO / York Concourse signs on the other side and follow them into the station.",
+          "lookFor": "The GO sign above the doors",
+          "chip": "Busy at the PM peak",
+          "nearestPausePoint": "B",
+          "photo": "step2_photo.jpg",
+          "sign": "step2_sign.jpg",
+          "changed": null
+        },
+        {
+          "n": 3,
+          "decisionPoint": 3,
+          "title": "York Concourse boards",
+          "instruction": "Find your GO platform on the departure boards.",
+          "lookFor": "The GO departure boards",
+          "chip": "Lots of signs and screens here",
+          "nearestPausePoint": "C",
+          "photo": "step3_photo.jpg",
+          "sign": "step3_sign.jpg",
+          "changed": null
+        },
+        {
+          "n": 4,
+          "decisionPoint": 4,
+          "title": "Stairs to platform",
+          "instruction": "Follow the signs to your platform and head down the stairs.",
+          "lookFor": "Your platform number above the doors",
+          "chip": "Loud at the stairs",
+          "nearestPausePoint": "C",
+          "photo": "step4_photo.jpg",
+          "sign": "step4_sign.jpg",
+          "changed": null,
+          "_changedExample": {
+            "date": "[date]",
+            "message": "[What changed, e.g. these stairs are closed; use the stairs for platforms 6–7.]",
+            "instruction": "[Updated instruction, one sentence.]"
+          }
+        },
+        {
+          "n": 5,
+          "decisionPoint": null,
+          "title": "GO train platform",
+          "instruction": "You've reached your platform. Wait here for your train.",
+          "lookFor": "Your platform number on the sign",
+          "chip": null,
+          "nearestPausePoint": "C",
+          "photo": "step5_photo.jpg",
+          "sign": "step5_sign.jpg",
+          "changed": null
+        }
+      ]
+    },
+    {
+      "id": "go-to-up",
+      "title": "GO trains to UP Express",
+      "destinationLine": "UP",
+      "photosTaken": null,
+      "status": "DRAFT: team to write steps; observed as Trip 2 (Point 5)",
+      "pausePoints": [
+        "C",
+        "D"
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "title": "Up from the GO platform",
+          "instruction": null,
+          "nearestPausePoint": "C"
+        },
+        {
+          "n": 2,
+          "title": "Junction tile J",
+          "instruction": null,
+          "nearestPausePoint": "C"
+        },
+        {
+          "n": 3,
+          "title": "West Wing to the SkyWalk",
+          "instruction": null,
+          "nearestPausePoint": "D"
+        },
+        {
+          "n": 4,
+          "title": "SkyWalk to UP Express",
+          "instruction": null,
+          "nearestPausePoint": "D"
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "street",
+      "name": "Street level (Great Hall, West and East Wings)"
+    },
+    {
+      "id": "lower",
+      "name": "Lower concourse (Promenade, York, VIA, Bay)"
+    },
+    {
+      "id": "track",
+      "name": "Track level (platforms)"
+    },
+    {
+      "id": "skywalk",
+      "name": "SkyWalk"
+    }
+  ],
+  "staffCard": {
+    "headline": "I need a quiet route.",
+    "body": "Please point me to the nearest Pause Point.",
+    "small": "You don't need to explain anything else.",
+    "optional": "Some riders also wear a Sunflower pin, available at Union. It's optional."
+  }
+}
