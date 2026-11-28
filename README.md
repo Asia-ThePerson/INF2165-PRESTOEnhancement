@@ -19,9 +19,9 @@ on the three issues autistic riders named most: **noise, crowding and sudden cha
 
 | Need | In the app | In the station |
 |---|---|---|
-| Know where you are and where your line goes | Map with zones and route lines (all lines by default, only your line while navigating, filter by line), List view | Colour-coded zones on column wraps (name + shape + colour), GO · UP · TTC on overhead signs |
+| Know where you are and where your line goes | Map with zones and the floor lines (all lines by default, only your line while navigating, filter by line), List view | Journey Spine: GO · UP · TTC floor lines from the TTC entrance to junction J, the York stairs and the SkyWalk; colour-coded zones on column wraps (name + shape + colour); overhead signs repeat the badges |
 | Never miss a track or platform change | Updates timeline (Standby → about 4 min → Track 9 → Track 7), red "Track 7 · changed" tab, lock-screen live update, optional spoken announcements | Every PA update on the nearest screen within 60 s, staying until the train leaves; track countdown on departure boards |
-| Find a quiet place without explaining yourself | Need a pause?, What would help? → Help nearby | Pause Points A–E in one quiet blue, a single quiet path on the floor, staff in sight where possible |
+| Find a quiet place without explaining yourself | Need a pause?, What would help? → Help nearby | Pause Points A–E in one quiet blue, a quiet path on the floor that branches off the floor lines, staff in sight where possible |
 | Preview the trip | Photo walkthrough, Steps 1–5, route-changed pop-up | QR sign at the TTC exit opens the guide at that step |
 
 ## Try it

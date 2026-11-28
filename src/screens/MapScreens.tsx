@@ -15,14 +15,14 @@ export function Intro({ n }: { n: number }) {
       <div className="scroll" style={{ background: 'var(--card)' }}><main className="body" style={{ padding: '16px 24px', gap: 18 }}>
         <p className="label muted">Union guide · {n} of 3</p>
         {n === 1 && <>
-          <h2 style={{ fontSize: 28, lineHeight: 1.2, margin: 0 }}>Your line has a colour. Follow it.</h2>
+          <h2 style={{ fontSize: 28, lineHeight: 1.2, margin: 0 }}>Union has floor lines. Follow your colour.</h2>
           {LINE_ORDER.map((id) => (
             <div key={id} className="row" style={{ background: `var(--line-${id.toLowerCase()})`, color: 'var(--on-line)', padding: 14 }}>
               <span style={{ background: '#fff', color: '#000', fontWeight: 800, fontSize: 12, padding: '2px 6px' }}>{id}</span>
               <b style={{ fontSize: 18 }}>{LINE_WORD[id]}</b>
             </div>
           ))}
-          <p className="muted">The order never changes: GO · UP · TTC, in the app and on the overhead signs.</p>
+          <p className="muted">The order never changes: GO · UP · TTC. Each line carries its word on the floor every 10 m, and the overhead signs repeat it.</p>
         </>}
         {n === 2 && <>
           <h2 style={{ fontSize: 28, lineHeight: 1.2, margin: 0 }}>Columns tell you where you are.</h2>
@@ -53,7 +53,7 @@ function LayersSheet({ onClose }: { onClose: () => void }) {
     <Sheet label="Map layers" onClose={onClose}>
       <div className="row"><h2 className="grow" style={{ margin: 0, fontSize: 20 }}>Map layers</h2><button className="link" onClick={onClose}>Done</button></div>
       <section className="group"><b style={{ fontSize: 17 }}>Navigation</b><div className="small muted">Finding your way through the station</div>
-        <Row lead={<FloorLinesIcon w={26} />} label="Route lines" on={L.lines} k="lines" />
+        <Row lead={<FloorLinesIcon w={26} />} label="Floor lines" on={L.lines} k="lines" />
         <div className="chips" style={{ padding: '0 0 8px 40px' }} role="group" aria-label="Show lines">
           <button className="chip" aria-pressed={L.lineFilter === 'all'} onClick={() => setLayers({ lineFilter: 'all', lines: true })}>All</button>
           {LINE_ORDER.map((id) => <button key={id} className="chip" aria-pressed={L.lineFilter === id} aria-label={`Only ${LINE_WORD[id]} (${id})`} onClick={() => setLayers({ lineFilter: id, lines: true })}><LineBadge id={id} /></button>)}
@@ -187,7 +187,7 @@ export function ListView() {
         <Section title="Decision points (measured)">{S.decisionPoints.map((d: any) => <Li key={d.id} lead={<span className="num">{d.id}</span>} title={d.name}
           desc={`Avg ${d.measurements.avgDbaRange[0]}–${d.measurements.avgDbaRange[1]} dBA · peak ${d.measurements.peakDba} dBA · ${d.measurements.signSystems} sign systems · spoken-only ${d.measurements.audioOnlyUpdates} · Pause Point ${d.nearestPausePoint} ${d.measurements.walkToQuiet}`} />)}</Section>
         <Section title="Pause Points">{S.pausePoints.map((p: any) => <Li key={p.id} lead={<PauseTile id={p.id} size={30} />} title={`${p.id} · ${p.name}`} desc={`${p.status.replace('-', ' ')} · ${p.detail}${p.caveat ? ' · ' + p.caveat : ''}`} onClick={() => go(`/union/pause?pp=${p.id}`)} />)}</Section>
-        <Section title="Route lines (order never changes)">{S.lines.map((l: any) => <Li key={l.id} lead={<LineBadge id={l.id} />} title={`${l.word} (${l.id})`} desc={`${l.endTile.label}${l.endTile.sub ? ' · ' + l.endTile.sub : ''}`} />)}</Section>
+        <Section title="Floor lines (order never changes)">{S.lines.map((l: any) => <Li key={l.id} lead={<LineBadge id={l.id} />} title={`${l.word} (${l.id})`} desc={`${l.endTile.label}${l.endTile.sub ? ' · ' + l.endTile.sub : ''}`} />)}</Section>
         <p className="small muted">Measured Mon Oct 26, 2026 on two routes. Areas marked "Not observed" have no data.</p>
       </main></div>
       <TabBar />
