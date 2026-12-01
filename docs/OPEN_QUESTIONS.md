@@ -11,4 +11,6 @@
 | 7 | Per-session observation data (SharePoint xlsx) not exported. Needed for AM / off-peak / PM sensory filters. | Exhibit 3 | Asia | Open |
 | 8 | Track countdown: minutes-only default OK? Notification lead time default (4 min)? SME question: could it add pressure? | PL4 | Amy | Open |
 | 9 | Headphone feed default: all announcements or only my trip? (SME question) | PL5 | Amy | Open |
-| 10 | Photo walkthrough images: add the Oct 26 photos to `public/photos/` (step1_photo.jpg etc.)? | PV1 | Walkthrough owner | Open |
+| 10 | Photo walkthrough images: add the Oct 26 photos to `public/photos/` (step1_photo.jpg etc.)? | PV1 | Walkthrough owner | Done (Nov 30): exported from the Figma Plan pillars page as `stepN_photo.png`, plus `step4_photo_track7.png` |
+| 11 | The Nov 30 map draws GO reaching the platforms from Bay too ("GO at Bay" end tile), but Bay was not observed and PL1 does not draw that line. Keep it in the physical plan (PL1) as well, or mark it as unconfirmed? | Figma Plan pillars, Nov 30 | Asia | Open |
+| 12 | Quiet layer: the Nov 30 frame shows Q tiles at two spots only; the prototype puts a Q beside every Pause Point marked under 60 dBA in `station.json`. Which spots count as measured quiet? | Figma 14 Map · sensory | Team | Open |

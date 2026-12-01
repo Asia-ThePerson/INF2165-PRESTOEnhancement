@@ -18,7 +18,7 @@
       "operator": "GO Transit",
       "colorToken": "line-go",
       "endTile": {
-        "label": "GO ends here",
+        "label": "GO at York",
         "sub": "Tracks 8–15",
         "x": 524,
         "y": 552,
@@ -67,8 +67,30 @@
             473,
             550
           ]
+        ],
+        [
+          [
+            660,
+            306
+          ],
+          [
+            944,
+            306
+          ],
+          [
+            944,
+            548
+          ]
         ]
-      ]
+      ],
+      "endTile2": {
+        "label": "GO at Bay",
+        "x": 904,
+        "y": 552,
+        "w": 120,
+        "h": 54,
+        "_source": "Figma Plan pillars, Nov 30 update (GO at Bay tile). Bay not observed: route not drawn in PL1."
+      }
     },
     {
       "id": "UP",
@@ -76,7 +98,7 @@
       "operator": "UP Express",
       "colorToken": "line-up",
       "endTile": {
-        "label": "UP ends here",
+        "label": "UP ends",
         "sub": "SkyWalk",
         "x": 14,
         "y": 312,
@@ -629,7 +651,7 @@
     {
       "id": "C",
       "name": "York Concourse, by GO Tickets",
-      "detail": "Near customer service; last stop before the stairs",
+      "detail": "Nearest to York, last stop before the stairs",
       "status": "proposed",
       "x": 316,
       "y": 450,
@@ -688,10 +710,10 @@
           "decisionPoint": 1,
           "title": "TTC Line 1 exit",
           "instruction": "Follow the GO signs on the exit doors and cross the Front Street Promenade.",
-          "lookFor": "↑ UP · GO · VIA · PATH above the exit doors",
+          "lookFor": "↑ UP, GO, VIA and PATH above the exit doors",
           "chip": null,
           "nearestPausePoint": "A",
-          "photo": "step1_photo.jpg",
+          "photo": "step1_photo.png",
           "sign": "step1_sign.jpg",
           "qr": "/union/route/ttc-to-go?step=1",
           "changed": null
@@ -700,11 +722,11 @@
           "n": 2,
           "decisionPoint": 2,
           "title": "Front St Promenade",
-          "instruction": "Look for the GO / York Concourse signs on the other side and follow them into the station.",
+          "instruction": "Cross the Promenade and follow the signs into the York Concourse.",
           "lookFor": "The GO sign above the doors",
           "chip": "Busy at the PM peak",
           "nearestPausePoint": "B",
-          "photo": "step2_photo.jpg",
+          "photo": "step2_photo.png",
           "sign": "step2_sign.jpg",
           "changed": null
         },
@@ -716,7 +738,7 @@
           "lookFor": "The GO departure boards",
           "chip": "Lots of signs and screens here",
           "nearestPausePoint": "C",
-          "photo": "step3_photo.jpg",
+          "photo": "step3_photo.png",
           "sign": "step3_sign.jpg",
           "changed": null
         },
@@ -728,13 +750,15 @@
           "lookFor": "Your platform number above the doors",
           "chip": "Loud at the stairs",
           "nearestPausePoint": "C",
-          "photo": "step4_photo.jpg",
+          "photo": "step4_photo.png",
           "sign": "step4_sign.jpg",
           "changed": null,
-          "_changedExample": {
-            "date": "[date]",
-            "message": "[What changed, e.g. these stairs are closed; use the stairs for platforms 6–7.]",
-            "instruction": "[Updated instruction, one sentence.]"
+          "_platformChange": {
+            "tag": "Platform changed to Track 7",
+            "instruction": "Follow the signs to Track 7 and head down the stairs.",
+            "lookFor": "Track 7 on the sign above the doors",
+            "photo": "step4_photo_track7.png",
+            "message": "Your train now leaves from Track 7, not Track 9. This was only announced on the PA."
           }
         },
         {
@@ -742,10 +766,10 @@
           "decisionPoint": null,
           "title": "GO train platform",
           "instruction": "You've reached your platform. Wait here for your train.",
-          "lookFor": "Your platform number on the sign",
+          "lookFor": "Track 7 on the platform sign, right side of the stair",
           "chip": null,
           "nearestPausePoint": "C",
-          "photo": "step5_photo.jpg",
+          "photo": "step5_photo.png",
           "sign": "step5_sign.jpg",
           "changed": null
         }

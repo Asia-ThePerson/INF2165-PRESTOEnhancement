@@ -1,4 +1,4 @@
-import { FloorLinesIcon, Icon, LineBadge, Setting, Sheet, ZoneBadge, Destinations, DemoTag } from '../components/ui';
+import { FloorLinesIcon, Icon, LineBadge, Setting, Sheet, TabBar, ZoneBadge, Destinations, DemoTag } from '../components/ui';
 import { useStore } from '../store';
 import { go } from '../router';
 import { LINE_VAR, LINE_WORD, route, STEPS } from '../data';
@@ -6,24 +6,44 @@ import { LINE_VAR, LINE_WORD, route, STEPS } from '../data';
 function PrestoHeader() {
   return (
     <header className="header">
-      <span className="iconbtn" aria-hidden="true"><Icon.menu /></span>
-      <h1 style={{ fontWeight: 800, letterSpacing: '.06em' }}>PRESTO</h1>
+      <h1>PRESTO</h1>
       <button className="iconbtn" aria-label="Notification settings" onClick={() => go('/notifications')}><Icon.bell /></button>
+      <button className="pausebtn" onClick={() => go('/union/pause')}><Icon.pause />Need a pause?</button>
     </header>
   );
 }
+// Card art exported from the Figma file (public/img). Relative path so it works from any base.
+const CARD_ART = { backgroundImage: 'url(img/presto-card.png)' };
+
 function Balance({ slim }: { slim?: boolean }) {
   if (slim) return (
     <div className="slim">
-      <span className="grow small">Sam · Adult</span><b style={{ fontSize: 18 }}>$50.00</b>
+      <span className="grow small">Sam (Adult)</span><b style={{ fontSize: 18 }}>$50.00</b>
       <button className="paybtn" onClick={() => go('/pay')}><Icon.tap size={15} />PAY</button>
     </div>
   );
   return (
-    <div className="pcard" aria-label="PRESTO card, Sam, Adult, balance 50 dollars">
-      <div><b>Sam</b><div className="small">Adult</div></div>
-      <div className="bal">$50.00</div>
-      <div className="small">PRESTO card ····4021</div>
+    <button className="pcard" style={CARD_ART} aria-label="PRESTO card, Sam, Adult, current balance 50 dollars. Open PRESTO Card." onClick={() => go('/pay')}>
+      <span className="pcard-row"><span><b>Sam</b><span className="small" style={{ display: 'block' }}>Adult</span></span><span className="bal">$50.00</span><span style={{ width: 33 }} /></span>
+      <span style={{ fontSize: 12 }}>PRESTO card current balance</span>
+    </button>
+  );
+}
+/** The two front doors on the everyday home (Nov 30): PRESTO Card and Find your way. */
+function DoorList() {
+  const { s } = useStore();
+  return (
+    <div className="doorlist">
+      <button className="doorrow" onClick={() => go('/pay')}>
+        <span className="doorbar" style={{ background: 'var(--ink)' }} aria-hidden="true" />
+        <span className="grow"><span className="row" style={{ gap: 8 }}><Icon.tap /><b>PRESTO Card</b></span><span className="small muted">Tap your phone to ride, or load funds onto your card</span></span>
+        <Icon.chevron />
+      </button>
+      <button className="doorrow" onClick={() => go(s.introDone ? '/union' : '/intro/1')}>
+        <span className="doorbar" aria-hidden="true"><i style={{ background: 'var(--line-go)' }} /><i style={{ background: 'var(--line-up)' }} /><i style={{ background: 'var(--line-ttc)' }} /></span>
+        <span className="grow"><span className="row" style={{ gap: 8 }}><FloorLinesIcon /><b>Find your way</b></span><span className="small muted">Union map, your route and train updates</span></span>
+        <Icon.chevron />
+      </button>
     </div>
   );
 }
@@ -79,20 +99,24 @@ export function Home() {
           </>
         ) : (
           <>
+            <h2 className="greeting">Good {greeting(s.tappedOn ? STEPS[s.step].t : '08:15')}, Sam</h2>
             <Balance />
             <p className="label">What do you need?</p>
-            <Doors />
-            <section className="card" aria-label="Recent trips"><p className="label muted">Recent trips</p>
-              <div className="row small"><b>Nov 25</b><span className="grow">TTC · Union</span><span className="muted">$3.30</span></div>
-              <div className="row small"><b>Nov 25</b><span className="grow">GO · Union to Exhibition</span><span className="muted">Transfer</span></div>
+            <DoorList />
+            <section className="card trips" aria-label="Recent trips"><p className="label muted">Recent trips</p>
+              <div className="row small"><b>Nov 25</b><span className="grow">TTC at Union</span><span className="muted">$3.30</span></div>
+              <div className="row small"><b>Nov 25</b><span className="grow">GO, Union to Exhibition</span><span className="muted">Transfer</span></div>
             </section>
           </>
         )}
       </main></div>
+      <TabBar />
       {s.tappedOn && <DemoTag />}
     </>
   );
 }
+
+const greeting = (t: string) => { const h = +t.slice(0, 2); return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'; };
 
 export function myTrainHeadline(step: number) {
   return ['Track: Standby', 'Track: Standby', 'Track posts in about 4 min', 'Track 9', 'Track 7 · platform change'][step];
@@ -103,14 +127,10 @@ export function Pay() {
     <>
       <Home />
       <Sheet label="Pay" onClose={() => go('/')}>
-        <div className="row"><h2 className="grow" style={{ margin: 0, fontSize: 22 }}>Pay</h2><button className="iconbtn" aria-label="Close" onClick={() => go('/')}><Icon.close /></button></div>
-        <div className="card" style={{ border: '1.5px dashed var(--ink)', alignItems: 'center', padding: 22 }}>
-          <Icon.tap size={40} /><b style={{ fontSize: 17 }}>Hold near the reader</b><span className="small muted">PRESTO in Google Wallet · $50.00 available</span>
-        </div>
-        <p className="label">Load funds</p>
-        <div className="row">{['+$10', '+$20', '+$50', 'Other'].map((a) => <button key={a} className="chip grow" style={{ justifyContent: 'center', borderRadius: 0 }}>{a}</button>)}</div>
-        <button className="btn ghost">Set up Autoload</button>
-        <p className="small muted" style={{ margin: 0 }}>Prototype: payment buttons are not connected.</p>
+        <div className="row"><h2 className="grow" style={{ margin: 0, fontSize: 20 }}>PRESTO Card</h2><button className="iconbtn" aria-label="Close" onClick={() => go('/')}><Icon.close /></button></div>
+        <div className="pcard wallet" style={CARD_ART} aria-label="PRESTO in Google Wallet, 50 dollars available. Hold near the reader."><span style={{ fontSize: 13 }}>PRESTO in Google Wallet, $50.00 available</span></div>
+        <p className="label">Load more funds</p>
+        <div className="funds" aria-label="Load more funds (prototype: not connected)">{['+$10', '+$20', '+$50', 'Other'].map((a) => <button key={a}>{a}</button>)}</div>
       </Sheet>
     </>
   );
@@ -120,7 +140,7 @@ export function Notifications() {
   const { s, setSettings } = useStore();
   return (
     <>
-      <header className="header"><button className="iconbtn" aria-label="Back" onClick={() => history.back()}><Icon.back /></button><h1>Notifications</h1></header>
+      <header className="header"><button className="iconbtn" aria-label="Back" onClick={() => history.back()} style={{ marginLeft: -10 }}><Icon.back /></button><h1>Notifications</h1></header>
       <div className="scroll"><main className="body">
         <p className="label">Push notification</p>
         <Setting title="Card Status" desc="Notify you when your card has been blocked, unblocked, or removed from another device." on onChange={() => {}} />
@@ -135,6 +155,7 @@ export function Notifications() {
         <Setting title="Platform and track changes" desc="Tell me if my train's track or platform changes." on={s.settings.platformChanges} onChange={(v) => setSettings({ platformChanges: v })} />
         <Setting title="Listen to station announcements" desc="Plays station announcements through your headphones. Off unless you turn it on." on={s.settings.listen} onChange={(v) => setSettings({ listen: v })} />
       </main></div>
+      <TabBar />
     </>
   );
 }

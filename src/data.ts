@@ -33,7 +33,7 @@ export const LANGS: { id: Lang; name: string }[] = [
   { id: 'en', name: 'English' },
   { id: 'fr', name: 'Français' },
   { id: 'es', name: 'Español' },
-  { id: 'zh', name: '中文' },
+  { id: 'zh', name: 'Chinese' },
 ];
 
 export const announcementsUpTo = (time: string) =>

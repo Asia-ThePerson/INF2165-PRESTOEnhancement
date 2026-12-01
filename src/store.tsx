@@ -31,8 +31,7 @@ export interface State {
   tappedOn: boolean;
   bannerDismissed: boolean;
   screenUpdated: boolean; // demo toggle: did the station screen catch the platform change?
-  routeChanged: boolean; // demo toggle: construction changes Step 4
-  routeChangedSeen: boolean;
+  routeChangedSeen: boolean; // the rider has seen the Step 4 platform-change pop-up
   zone: string;
   destination: LineId | null;
   navigating: boolean;
@@ -53,7 +52,6 @@ const DEFAULT: State = {
   tappedOn: false,
   bannerDismissed: false,
   screenUpdated: false,
-  routeChanged: false,
   routeChangedSeen: false,
   zone: 'promenade',
   destination: null,

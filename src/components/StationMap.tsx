@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LINE_ORDER, LINE_VAR, LineId, S } from '../data';
 import { Layers } from '../store';
 
@@ -12,6 +12,8 @@ interface Props {
   onDecisionPoint?: (id: number) => void;
   onPausePoint?: (id: string) => void;
   height?: number;
+  zoom0?: number; // start zoomed in, centred on focusX (svg units)
+  focusX?: number;
 }
 
 const VB = { x: 0, y: 20, w: 1290, h: 740 };
@@ -28,17 +30,24 @@ function zonePath(sym: string, cx: number, cy: number, r: number) {
   return <polygon points={pts} />;
 }
 
-export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, onPausePoint, height = 230 }: Props) {
-  const [zoom, setZoom] = useState(1);
+export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, onPausePoint, height = 230, zoom0 = 1, focusX }: Props) {
+  const [zoom, setZoom] = useState(zoom0);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current; if (!el || focusX == null) return;
+    el.scrollLeft = (focusX / VB.w) * el.scrollWidth - el.clientWidth / 2;
+  }, [focusX]);
   const showLine = (id: LineId) => layers.lines && (onlyLine ? onlyLine === id : layers.lineFilter === 'all' || layers.lineFilter === id);
   const dps = S.decisionPoints as any[];
   const crowded = (d: any) => d.crowding && ((d.crowding.perM2 ?? 0) > S.thresholds.crowdPerM2 || (d.crowding.surgePeople ?? 0) / (d.crowding.zoneM2 || 1) > S.thresholds.crowdPerM2);
   const loud = (d: any) => d.measurements.peakDba > S.thresholds.noisePeakDba;
   const spoken = (d: any) => d.measurements.audioOnlyUpdates !== '0';
-  const label = 'Union Station map. ' + (onlyLine ? `Showing only the ${onlyLine} line.` : 'Floor plan with zones, lines and Pause Points.') + ' The List view has the same information as text.';
+  const sensory = layers.loud || layers.crowded || layers.quiet || layers.signs || layers.spoken;
+  const label = 'Union Station map. ' + (onlyLine ? `Showing only the ${onlyLine} line.` : 'Floor plan with zones, lines and Pause Points.') + ' The Text view has the same information as text.';
   const key = (fn?: () => void) => (e: React.KeyboardEvent) => { if (fn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(); } };
   return (
-    <div className="mapbox" style={{ height }}>
+    <div className="mapwrap">
+    <div className="mapbox" style={{ height }} ref={box}>
       <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} width={`${zoom * 100}%`} role="group" aria-label={label} style={{ fontFamily: 'Inter, var(--font)' }}>
         <defs>
           <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="var(--ink)" strokeOpacity=".45" strokeWidth="5" /></pattern>
@@ -48,7 +57,7 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
         <rect x="222" y="51" width="1055" height="698" fill="none" stroke="var(--map-line)" strokeWidth="3" />
         {S.areas.filter((a: any) => ['west-wing', 'great-hall', 'east-wing', 'via'].includes(a.id)).map((a: any) => (
           <g key={a.id}><rect x={a.x} y={a.y} width={a.w} height={a.h} fill="none" stroke="var(--map-line)" strokeWidth="3" />
-            <text x={a.x + 14} y={a.y + a.h - 16} fontSize="26" fill="var(--muted)">{a.id === 'via' ? 'VIA · own signs' : a.name}</text></g>
+            <text x={a.x + 14} y={a.y + a.h - 16} fontSize="26" fill="var(--muted)">{a.id === 'via' ? 'VIA (own signs)' : a.name}</text></g>
         ))}
         <rect x="8" y="357" width="214" height="39" fill="var(--not-observed)" /><text x="20" y="428" fontSize="24" fill="var(--muted)">SkyWalk</text>
 
@@ -56,10 +65,10 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
           const c = `var(--zone-${z.id})`; const isHere = here === z.id;
           return (
             <g key={z.id}>
-              <rect x={z.x} y={z.y} width={z.w} height={z.h} fill={z.observed ? c : 'var(--not-observed)'} fillOpacity={z.observed ? 0.12 : 1} stroke={c} strokeWidth={isHere ? 12 : 4} />
+              <rect x={z.x} y={z.y} width={z.w} height={z.h} fill={z.id === 'promenade' ? 'var(--map-bg)' : 'var(--zone-fill)'} stroke={isHere ? c : 'var(--map-line)'} strokeWidth={isHere ? 8 : 3} />
               <g fill={c}>{z.id === 'promenade' ? zonePath(z.symbol, z.x + z.w - 250, z.y + z.h / 2, 14) : zonePath(z.symbol, z.x + 30, z.y + z.h - 30, 14)}</g>
-              <text x={z.id === 'promenade' ? z.x + z.w - 228 : z.x + 52} y={z.id === 'promenade' ? z.y + z.h / 2 + 11 : z.y + z.h - 19} fontSize="32" fontWeight="700" fill="var(--ink)">{z.short}{isHere ? ' · you are here' : ''}</text>
-              {!z.observed && <text x={z.id === 'bremner' ? z.x + 460 : z.x + 20} y={z.y + 42} fontSize="24" fill="var(--muted)">Not observed</text>}
+              <text x={z.id === 'promenade' ? z.x + z.w - 228 : z.x + 52} y={z.id === 'promenade' ? z.y + z.h / 2 + 11 : z.y + z.h - 19} fontSize="32" fontWeight="700" fill="var(--ink)">{z.short}</text>
+              {!z.observed && sensory && <text x={z.id === 'bremner' ? z.x + 460 : z.x + 20} y={z.y + 42} fontSize="24" fill="var(--muted)">Not observed</text>}
             </g>
           );
         })}
@@ -71,7 +80,7 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
               {layers.loud && loud(d) && <rect x={x} y={y} width={w} height={h} fill="url(#hatch)" />}
               {layers.crowded && crowded(d) && <rect x={x} y={y} width={w} height={h} fill="url(#dots)" />}
               {layers.signs && <rect x={x} y={y} width={w} height={h} fill="none" stroke="var(--ink)" strokeWidth="4" strokeDasharray="14 9" />}
-              {layers.spoken && spoken(d) && <g><rect x={d.x + 30} y={d.y - 20} width="220" height="38" rx="4" fill="var(--ink)" /><text x={d.x + 40} y={d.y + 7} fontSize="22" fontWeight="700" fill="var(--inv)">Spoken only · {d.measurements.audioOnlyUpdates}</text></g>}
+              {layers.spoken && spoken(d) && <g><rect x={d.x + 30} y={d.y - 20} width="220" height="38" rx="4" fill="var(--ink)" /><text x={d.x + 40} y={d.y + 7} fontSize="22" fontWeight="700" fill="var(--inv)">{d.id === 5 ? 'No screens' : 'Audio only'} ({d.measurements.audioOnlyUpdates})</text></g>}
             </g>
           );
         })}
@@ -84,9 +93,9 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
           <polyline key={id + i} points={seg.map((p) => p.join(',')).join(' ')} fill="none" stroke={LINE_VAR[id]} strokeWidth={onlyLine ? 12 : 9} strokeLinejoin="round" />
         )))}
         {layers.lines && <g aria-label="Junction tile J"><rect x={S.junction.x} y={S.junction.y} width={S.junction.w} height={S.junction.h} rx="8" fill="var(--card)" stroke="var(--ink)" strokeWidth="4" /><text x={S.junction.x + 16} y={S.junction.y + 38} fontSize="30" fontWeight="800" fill="var(--ink)">J</text></g>}
-        {S.lines.map((l: any) => showLine(l.id) && (
-          <g key={'e' + l.id}><rect x={l.endTile.x} y={l.endTile.y} width={l.endTile.w + 40} height="40" rx="6" fill={LINE_VAR[l.id]} /><text x={l.endTile.x + 10} y={l.endTile.y + 28} fontSize="24" fontWeight="700" fill="var(--on-line)">{l.endTile.label}</text></g>
-        ))}
+        {S.lines.map((l: any) => showLine(l.id) && [l.endTile, l.endTile2].filter(Boolean).map((t: any) => (
+          <g key={'e' + l.id + t.label}><rect x={t.x} y={t.y} width={t.w + 40} height="40" rx="6" fill={LINE_VAR[l.id]} /><text x={t.x + 10} y={t.y + 28} fontSize="24" fontWeight="700" fill="var(--on-line)">{t.label}</text></g>
+        )))}
 
         {onDecisionPoint && dps.filter((d) => d.id !== 5).map((d) => (
           <g key={'d' + d.id} className="hot" tabIndex={0} role="button" aria-label={`Decision point ${d.id}, ${d.name}. Show measurements.`} onClick={() => onDecisionPoint(d.id)} onKeyDown={key(() => onDecisionPoint(d.id))}>
@@ -102,11 +111,15 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
             <text x={p.x + 30} y={p.y - 14} fontSize="28" fontWeight="800" fill="var(--ink)">{p.id}</text>
           </g>
         ))}
+        {layers.quiet && S.pausePoints.filter((p: any) => p.under60dba).map((p: any) => (
+          <g key={'q' + p.id} aria-hidden="true"><rect x={p.x + 30} y={p.y + 4} width="36" height="36" rx="4" fill="var(--card)" stroke="var(--ink)" strokeWidth="3" /><text x={p.x + 48} y={p.y + 31} textAnchor="middle" fontSize="24" fontWeight="800" fill="var(--ink)">Q</text></g>
+        ))}
       </svg>
+    </div>
       <div className="mapctl">
         <button aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.5, z + 0.5))}>+</button>
         <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
-        <button aria-label="Reset zoom" onClick={() => setZoom(1)}>⟲</button>
+        <button aria-label="Reset zoom" onClick={() => setZoom(zoom0)}>⟲</button>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export type Mode = 'start' | 'present' | 'try';
 /** Try it yourself starts mid-trip (after the platform change) so every feature has content. */
 export const TRY_STATE: Partial<State> = {
   tappedOn: true, step: 4, bannerDismissed: true, navigating: false, introDone: true, zone: 'york',
-  destination: 'GO', screenUpdated: false, routeChanged: false, routeChangedSeen: false, routeStep: 1, seenUpdatesStep: 0,
+  destination: 'GO', screenUpdated: false, routeChangedSeen: false, routeStep: 1, seenUpdatesStep: 0,
 };
 
 // ---------- Presentation: Station events ----------
@@ -36,8 +36,6 @@ function useEvents(): StationEvent[] {
     track(2, '17:31', 'Track posts soon'),
     track(3, '17:35', 'Track 9 posted'),
     track(4, '17:37', 'Platform change'),
-    { label: 'Construction at Step 4', done: (s) => s.routeChanged, enabled: (s) => s.tappedOn,
-      run: () => { set({ routeChanged: true, routeChangedSeen: false, destination: 'GO' }); go('/union/route/ttc-to-go/step/4'); } },
   ];
 }
 
@@ -46,16 +44,16 @@ function StationEvents({ onRun }: { onRun?: () => void }) {
   const { path } = useRoute();
   const events = useEvents();
   // The latest event played is shown in black; played ones grey; ones not yet available dashed.
-  const latest = events.reduce((acc, e, i) => (e.done(s) && i < 4 ? i : acc), -1);
+  const latest = events.reduce((acc, e, i) => (e.done(s) ? i : acc), -1);
   return (
     <>
       <p className="small muted" style={{ margin: 0 }}>A real rider gets these from the station. Here, the presenter triggers them.</p>
       <ol className="events" aria-label="Station events">
         {events.map((e, i) => {
-          const state = !e.enabled(s) ? 'locked' : i === latest || (i === 4 && e.done(s)) ? 'now' : e.done(s) ? 'done' : 'ready';
+          const state = !e.enabled(s) ? 'locked' : i === latest ? 'now' : e.done(s) ? 'done' : 'ready';
           return (
             <li key={e.label}>
-              <button className={'ev ' + state} disabled={state === 'locked'} aria-current={state === 'now' ? 'step' : undefined}
+              <button className={'sev ' + state} disabled={state === 'locked'} aria-current={state === 'now' ? 'step' : undefined}
                 onClick={() => { e.run(); onRun?.(); }}>
                 {e.t && <b className="t">{e.t}</b>}<span>{e.label}</span>
                 {state === 'done' && <span className="sr-only"> (played)</span>}
@@ -75,10 +73,10 @@ function StationEvents({ onRun }: { onRun?: () => void }) {
 
 // ---------- Try it yourself: feature shortcuts ----------
 const FEATURES: { id: string; label: string; desc: string; icon: ReactNode; open: (set: (p: Partial<State>) => void) => void; match: (path: string, s: State) => boolean }[] = [
-  { id: 'home', label: 'Home', desc: 'PRESTO home: Pay or Find your way', icon: <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 8 2.5 14 8M4 7v6.5h8V7" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>,
+  { id: 'home', label: 'Home', desc: 'PRESTO home: PRESTO Card or Find your way', icon: <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 8 2.5 14 8M4 7v6.5h8V7" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>,
     open: (set) => { set({ bannerDismissed: true, navigating: false }); go('/'); }, match: (p, s) => (p === '/' && (s.bannerDismissed || !s.tappedOn)) || p === '/pay' || p === '/notifications' },
   { id: 'map', label: 'Map', desc: 'Zones, floor lines and sensory layers', icon: <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5zM5.5 2v10.5M10.5 3.5V14" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>,
-    open: (set) => { set({ introDone: true }); go('/union'); }, match: (p) => p === '/union' || p === '/union/list' || p.startsWith('/intro') },
+    open: (set) => { set({ introDone: true }); go('/union'); }, match: (p) => p === '/union' || p === '/union/list' || p === '/where' || p.startsWith('/intro') },
   { id: 'guide', label: 'Union guide', desc: 'Where are you? Where are you going?', icon: <b aria-hidden="true" style={{ fontSize: 13 }}>i</b>,
     open: (set) => { set({ bannerDismissed: false, navigating: false }); go('/'); }, match: (p, s) => p === '/' && s.tappedOn && !s.bannerDismissed },
   { id: 'route', label: 'Route', desc: 'TTC to GO in 5 steps, with photos', icon: <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>,

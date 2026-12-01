@@ -4,7 +4,7 @@ import { go, useRoute } from './router';
 import { StatusBar } from './components/ui';
 import { MobilePanel, Mode, ModeBar, SidePanel, StartScreen, TRY_STATE } from './components/DemoPanel';
 import { Home, Pay, Notifications } from './screens/Home';
-import { Intro, ListView, MapScreen } from './screens/MapScreens';
+import { Intro, ListView, MapScreen, WhereNow } from './screens/MapScreens';
 import { RouteOverview, RoutePicker, Step } from './screens/Route';
 import { AllUpdates, LockScreen, UpdatesScreen } from './screens/Updates';
 import { HelpNearby, NeedAPause, WhatWouldHelp } from './screens/Help';
@@ -22,6 +22,7 @@ function Screen() {
   if (path === '/pay') return <Pay />;
   if (path === '/notifications') return <Notifications />;
   const intro = path.match(/^\/intro\/(\d)$/); if (intro) return <Intro n={+intro[1]} />;
+  if (path === '/where') return <WhereNow />;
   if (path === '/union') return s.introDone || query.get('zone') ? <MapScreen /> : <Intro n={1} />;
   if (path === '/union/list') return <ListView />;
   if (path === '/union/route') return <RoutePicker />;
