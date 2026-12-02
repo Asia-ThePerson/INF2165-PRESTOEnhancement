@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tag { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--ink); background: var(--card); border-radius: 6px; padding: 4px 10px 4px 6px; font-size: 13px; font-weight: 700; align-self: flex-start; }
 .gap-label { display: inline-block; background: var(--ink); color: var(--inv); font-size: 11px; font-weight: 800; padding: 2px 7px; align-self: flex-start; }
 .quiet-badge { display: inline-block; background: var(--quiet); color: var(--on-quiet); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 16px; align-self: flex-start; }
-.demo-tag { position: absolute; right: 12px; bottom: 90px; background: var(--ink); color: var(--inv); font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; pointer-events: none; z-index: 5; }
+.demo-note { display: inline-block; align-self: flex-start; background: var(--ink); color: var(--inv); font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; }
 .toggle { width: 48px; height: 28px; border-radius: 14px; background: var(--toggle-off); position: relative; flex: none; }
 .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .12s ease-out; }
 .toggle[aria-checked="true"] { background: var(--toggle-on); }
@@ -107,10 +107,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- PRESTO home ---------- */
 .greeting { margin: 4px 0 0; font-size: 24px; font-weight: 800; }
-.pcard { background: #222 center / 100% 100% no-repeat; color: #fff; border-radius: 12px; height: 174px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 30px; box-shadow: 0 0 0 5px var(--card); text-align: left; width: 100%; }
+.pcard { background: #29262a center / 100% 100% no-repeat; border-radius: 14px; aspect-ratio: 956 / 594; padding: 0; display: block; position: relative; width: 100%; box-shadow: 0 0 0 5px var(--card); }
+.pcard-text { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font); }
 .pcard-row { display: flex; align-items: center; justify-content: space-between; }
-.pcard .bal { font-size: 30px; font-weight: 700; }
-.pcard.wallet { box-shadow: none; height: 144px; align-items: center; justify-content: flex-end; padding-bottom: 20px; }
+.pcard.wallet { box-shadow: none; }
 .funds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .funds button { border: 1.5px solid var(--ink); min-height: 44px; font-weight: 700; text-align: center; background: var(--card); }
 .doorlist { display: flex; flex-direction: column; gap: 12px; }
@@ -179,7 +179,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tool { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--ink); background: var(--card); padding: 6px 12px; min-height: 44px; font-size: 14px; font-weight: 600; }
 .tooldot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 .seg2 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); }
-.seg2 button { min-height: 36px; text-align: center; font-size: 13px; font-weight: 600; background: var(--card); }
+.seg2 button { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; background: var(--card); color: var(--ink); }
+.seg2 button + button { border-left: 1.5px solid var(--ink); }
+.seg2 svg { width: 20px; height: 20px; flex: none; }
 .seg2 button[aria-pressed="true"] { background: var(--ink); color: var(--inv); }
 .textlist { list-style: none; margin: 0; padding: 2px 14px; }
 .textlist li { border-bottom: 1px solid var(--rule); }
@@ -193,7 +195,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mapbox { background: var(--map-bg); border-radius: 12px; position: relative; overflow: auto; border: 1px solid var(--rule); }
 .mapbox svg { display: block; }
 .mapctl { position: absolute; right: 6px; bottom: 6px; display: flex; flex-direction: column; gap: 6px; }
-.mapctl button { width: 28px; height: 28px; background: var(--card); border: 1.5px solid var(--ink); font-weight: 800; font-size: 14px; line-height: 1; }
+.mapctl button { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; background: var(--card); border: 1.5px solid var(--ink); color: var(--ink); }
+.mapctl svg { display: block; }
 .hot { cursor: pointer; }
 .hot:focus-visible { outline: none; }
 .hot:focus-visible > :first-child { stroke: var(--focus); stroke-width: 8px; }

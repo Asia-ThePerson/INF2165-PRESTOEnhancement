@@ -43,7 +43,7 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
   const loud = (d: any) => d.measurements.peakDba > S.thresholds.noisePeakDba;
   const spoken = (d: any) => d.measurements.audioOnlyUpdates !== '0';
   const sensory = layers.loud || layers.crowded || layers.quiet || layers.signs || layers.spoken;
-  const label = 'Union Station map. ' + (onlyLine ? `Showing only the ${onlyLine} line.` : 'Floor plan with zones, lines and Pause Points.') + ' The Text view has the same information as text.';
+  const label = 'Union Station map. ' + (onlyLine ? `Showing only the ${onlyLine} line.` : 'Floor plan with zones, lines and Pause Points.') + ' The Legend lists the zones, Pause Points and lines as text.';
   const key = (fn?: () => void) => (e: React.KeyboardEvent) => { if (fn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(); } };
   return (
     <div className="mapwrap">
@@ -117,9 +117,9 @@ export function StationMap({ layers, onlyLine, here, calmTo, onDecisionPoint, on
       </svg>
     </div>
       <div className="mapctl">
-        <button aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.5, z + 0.5))}>+</button>
-        <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
-        <button aria-label="Reset zoom" onClick={() => setZoom(zoom0)}>⟲</button>
+        <button aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.5, z + 0.5))}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="2" /></svg></button>
+        <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(1, z - 0.5))}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="currentColor" strokeWidth="2" /></svg></button>
+        <button aria-label="Reset zoom" onClick={() => setZoom(zoom0)}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.2 4.2A5 5 0 1 1 2 7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M2 1.5v3.2h3.2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></button>
       </div>
     </div>
   );

@@ -27,6 +27,7 @@ export interface Layers {
 }
 export interface State {
   settings: Settings;
+  balance: number; // PRESTO card balance in dollars (sample), changes when funds are loaded
   step: number; // demo clock index into STEPS
   tappedOn: boolean;
   bannerDismissed: boolean;
@@ -58,6 +59,7 @@ const DEFAULT: State = {
   navigating: false,
   routeStep: 1,
   introDone: false,
+  balance: 50,
   layers: { lines: true, lineFilter: 'all', zones: true, pause: true, loud: false, crowded: false, quiet: false, signs: false, spoken: false },
   legendOpen: false,
   seenUpdatesStep: 0,

@@ -1,4 +1,4 @@
-import { FloorLinesIcon, Icon, LineBadge, Setting, Sheet, TabBar, ZoneBadge, Destinations, DemoTag } from '../components/ui';
+import { FloorLinesIcon, Icon, LineBadge, Setting, Sheet, TabBar, ZoneBadge, Destinations } from '../components/ui';
 import { useStore } from '../store';
 import { go } from '../router';
 import { LINE_VAR, LINE_WORD, route, STEPS } from '../data';
@@ -12,21 +12,33 @@ function PrestoHeader() {
     </header>
   );
 }
-// Card art exported from the Figma file (public/img). Relative path so it works from any base.
+// PRESTO card: artwork (public/img) with the live balance drawn on top. Relative path so it works from any base.
 const CARD_ART = { backgroundImage: 'url(img/presto-card.png)' };
+export const money = (n: number) => '$' + n.toFixed(2);
+function PrestoCard({ onClick, wallet }: { onClick?: () => void; wallet?: boolean }) {
+  const { s } = useStore();
+  // Drawn in the artwork's own coordinates (956 × 594) so the balance shares PRESTO's baseline (y 544) at any size.
+  const inner = (
+    <svg className="pcard-text" viewBox="0 0 956 594" aria-hidden="true">
+      <text x="62" y="446" fontSize="34" fontWeight="400" letterSpacing="1" fill="#fff">YOU HAVE</text>
+      <text x="58" y="544" fontSize={money(s.balance).length > 6 ? 70 : 88} fontWeight="600" fill="#fff" style={{ fontVariantNumeric: 'tabular-nums' }}>{money(s.balance)}</text>
+    </svg>
+  );
+  return onClick
+    ? <button className="pcard" style={CARD_ART} aria-label={`PRESTO card, Sam, Adult. You have ${money(s.balance)}. Open PRESTO Card.`} onClick={onClick}>{inner}</button>
+    : <div className={'pcard' + (wallet ? ' wallet' : '')} style={CARD_ART} role="img" aria-label={`PRESTO card. You have ${money(s.balance)}.`}>{inner}</div>;
+}
 
 function Balance({ slim }: { slim?: boolean }) {
+  const { s } = useStore();
   if (slim) return (
     <div className="slim">
-      <span className="grow small">Sam (Adult)</span><b style={{ fontSize: 18 }}>$50.00</b>
+      <span className="grow small">Sam (Adult)</span><b style={{ fontSize: 18 }}>{money(s.balance)}</b>
       <button className="paybtn" onClick={() => go('/pay')}><Icon.tap size={15} />PAY</button>
     </div>
   );
   return (
-    <button className="pcard" style={CARD_ART} aria-label="PRESTO card, Sam, Adult, current balance 50 dollars. Open PRESTO Card." onClick={() => go('/pay')}>
-      <span className="pcard-row"><span><b>Sam</b><span className="small" style={{ display: 'block' }}>Adult</span></span><span className="bal">$50.00</span><span style={{ width: 33 }} /></span>
-      <span style={{ fontSize: 12 }}>PRESTO card current balance</span>
-    </button>
+    <PrestoCard onClick={() => go('/pay')} />
   );
 }
 /** The two front doors on the everyday home (Nov 30): PRESTO Card and Find your way. */
@@ -111,7 +123,6 @@ export function Home() {
         )}
       </main></div>
       <TabBar />
-      {s.tappedOn && <DemoTag />}
     </>
   );
 }
@@ -123,14 +134,16 @@ export function myTrainHeadline(step: number) {
 }
 
 export function Pay() {
+  const { s, set } = useStore();
   return (
     <>
       <Home />
-      <Sheet label="Pay" onClose={() => go('/')}>
+      <Sheet label="PRESTO Card" onClose={() => go('/')}>
         <div className="row"><h2 className="grow" style={{ margin: 0, fontSize: 20 }}>PRESTO Card</h2><button className="iconbtn" aria-label="Close" onClick={() => go('/')}><Icon.close /></button></div>
-        <div className="pcard wallet" style={CARD_ART} aria-label="PRESTO in Google Wallet, 50 dollars available. Hold near the reader."><span style={{ fontSize: 13 }}>PRESTO in Google Wallet, $50.00 available</span></div>
+        <PrestoCard wallet />
+        <p className="small muted" style={{ margin: 0 }}>PRESTO in Google Wallet. Hold near the reader.</p>
         <p className="label">Load more funds</p>
-        <div className="funds" aria-label="Load more funds (prototype: not connected)">{['+$10', '+$20', '+$50', 'Other'].map((a) => <button key={a}>{a}</button>)}</div>
+        <div className="funds" role="group" aria-label="Load more funds (sample, no payment)">{[10, 20, 50].map((a) => <button key={a} onClick={() => set({ balance: s.balance + a })}>+${a}</button>)}<button>Other</button></div>
       </Sheet>
     </>
   );

@@ -124,11 +124,12 @@ export function ModeBar({ mode, setMode, onReset }: { mode: Mode; setMode: (m: M
 
 /** Desktop side panel for the current mode. */
 export function SidePanel({ mode, side }: { mode: Mode; side: 'left' | 'right' }) {
-  if (mode === 'present' && side === 'right') return <aside className="presenter" aria-label="Station events"><h2 className="label" style={{ fontSize: 12 }}>Station events</h2><StationEvents /></aside>;
+  if (mode === 'present' && side === 'right') return <aside className="presenter" aria-label="Station events"><h2 className="label" style={{ fontSize: 12 }}>Station events</h2><span className="demo-note">Demo · sample times</span><StationEvents /></aside>;
   if (mode === 'try' && side === 'left') return <nav className="presenter navp" aria-label="Features"><h2 className="label" style={{ fontSize: 12 }}>Go to</h2><FeatureNav /></nav>;
   if (mode === 'try' && side === 'right') return (
     <aside className="presenter about" aria-label="About this mode">
       <h2 className="label" style={{ fontSize: 12 }}>About this mode</h2>
+      <span className="demo-note">Demo · sample times</span>
       <p className="small muted" style={{ margin: 0 }}>Explore freely: tap anything in the app, or use the shortcuts. The station feed is paused at 17:37, after the platform change, so Updates shows the full timeline.</p>
       <p className="small muted" style={{ margin: 0 }}>Tap Reset to start again.</p>
       <p className="small muted" style={{ margin: 0 }}>Sam is a composite persona, not a real participant.</p>
@@ -147,6 +148,7 @@ export function MobilePanel({ mode, open, setOpen, setMode, onReset }: { mode: M
       {open && (
         <Sheet label={label} onClose={close}>
           <div className="row"><h2 className="grow label" style={{ margin: 0, fontSize: 12 }}>{label}</h2><button className="iconbtn" aria-label="Close" onClick={close}><Icon.close /></button></div>
+          <span className="demo-note">Demo · sample times</span>
           {mode === 'present' ? <StationEvents onRun={close} /> : <FeatureNav compact onPick={close} />}
           <div className="row" style={{ gap: 8 }}>
             <button className="btn ghost" onClick={() => { setMode(mode === 'present' ? 'try' : 'present'); close(); }}>{mode === 'present' ? 'Try it yourself' : 'Start presentation'}</button>

@@ -18,6 +18,7 @@ export const Icon = {
   updates: () => <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M4 6h16M4 12h16M4 18h10" /></svg>,
   speaker: () => <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M4 9h4l5-4v14l-5-4H4z" /><path {...P} d="M16.5 8.5a5 5 0 0 1 0 7" /></svg>,
   home: () => <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M4 11 12 4l8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" /></svg>,
+  layers: () => <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M12 4 3 8.5l9 4.5 9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" /></svg>,
   list: () => <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1.2" fill="currentColor" /><circle cx="4.5" cy="12" r="1.2" fill="currentColor" /><circle cx="4.5" cy="18" r="1.2" fill="currentColor" /></svg>,
   pause: ({ size = 14 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" fill="currentColor" /><rect x="8" y="2" width="3" height="10" fill="currentColor" /></svg>,
 };
@@ -182,7 +183,6 @@ export function TabBar() {
     </nav>
   );
 }
-export function DemoTag() { return <span className="demo-tag">Demo · sample times</span>; }
 
 export function ZoneChip() {
   const { s } = useStore();

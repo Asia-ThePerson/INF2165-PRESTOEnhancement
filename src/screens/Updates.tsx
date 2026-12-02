@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DemoTag, Header, Icon, LineBadge, PauseTile, TabBar, Toggle, ZoneBadge, ZoneChip, ZoneShape } from '../components/ui';
+import { Header, Icon, LineBadge, PauseTile, TabBar, Toggle, ZoneBadge, ZoneChip, ZoneShape } from '../components/ui';
 import { useStore } from '../store';
 import { go, useRoute } from '../router';
 import { KIND_WORD, LANGS, Lang, STEPS, announcementsUpTo, textIn } from '../data';
@@ -95,7 +95,6 @@ export function UpdatesScreen() {
         </>}
       </main></div>
       <TabBar />
-      {s.tappedOn && <DemoTag />}
     </>
   );
 }
@@ -152,7 +151,6 @@ export function AllUpdates() {
         <p className="small muted">{lang === 'en' ? 'This list stays still. It never rotates or scrolls by itself.' : 'Prototype: French, Spanish and Chinese cover the demo strings only.'}</p>
       </main></div>
       <TabBar />
-      {s.tappedOn && <DemoTag />}
     </>
   );
 }

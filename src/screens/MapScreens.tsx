@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DemoTag, Destinations, FloorLinesIcon, Header, Icon, LineBadge, PauseTile, Sheet, Swatch, TabBar, Toggle, ZoneChip, ZoneShape } from '../components/ui';
+import { Destinations, FloorLinesIcon, Header, Icon, LineBadge, PauseTile, Sheet, Swatch, TabBar, Toggle, ZoneChip, ZoneShape } from '../components/ui';
 import { StationMap } from '../components/StationMap';
 import { useStore } from '../store';
 import { go } from '../router';
@@ -158,25 +158,29 @@ export function DecisionPointSheet({ id, onClose }: { id: number; onClose: () =>
   );
 }
 
-function MapTools({ text }: { text?: boolean }) {
+/** Map | Legend: one bar, same on both screens. The map screen adds Map layers (and any line filter) below it. */
+function ViewBar({ legend }: { legend?: boolean }) {
+  return (
+    <div className="seg2" role="group" aria-label="View">
+      <button aria-pressed={!legend} onClick={() => !legend || go('/union')}><Icon.map />Map</button>
+      <button aria-pressed={!!legend} onClick={() => legend || go('/union/list')}><Icon.list />Legend</button>
+    </div>
+  );
+}
+function MapTools() {
   const { s, setLayers } = useStore();
   const [layersOpen, setLayersOpen] = useState(false);
   const sensoryOn = s.layers.loud || s.layers.crowded || s.layers.quiet || s.layers.signs || s.layers.spoken;
   const f = s.layers.lineFilter;
-  if (text) return (
-    <div className="seg2" role="group" aria-label="View">
-      <button aria-pressed={false} onClick={() => go('/union')}>Map</button>
-      <button aria-pressed={true}>Text view</button>
-    </div>
-  );
   return (
-    <div className="row maptools">
-      <button className="tool" onClick={() => setLayersOpen(true)} aria-label={'Map layers' + (sensoryOn ? ', noise icons on' : '')}><Icon.map />Map layers{sensoryOn && <span className="tooldot" aria-hidden="true" />}</button>
-      {f !== 'all' && <button className="chip filter" aria-label={`Showing only ${LINE_WORD[f]} (${f}). Show all lines.`} onClick={() => setLayers({ lineFilter: 'all' })}>{f}&nbsp;✕</button>}
-      <span className="grow" />
-      <button className="tool" onClick={() => go('/union/list')}><Icon.list />Text view</button>
+    <>
+      <ViewBar />
+      <div className="row maptools">
+        <button className="tool" onClick={() => setLayersOpen(true)} aria-label={'Map layers' + (sensoryOn ? ', noise icons on' : '')}><Icon.layers />Map layers{sensoryOn && <span className="tooldot" aria-hidden="true" />}</button>
+        {f !== 'all' && <button className="chip filter" aria-label={`Showing only ${LINE_WORD[f]} (${f}). Show all lines.`} onClick={() => setLayers({ lineFilter: 'all' })}>{f}&nbsp;✕</button>}
+      </div>
       {layersOpen && <LayersSheet onClose={() => setLayersOpen(false)} />}
-    </div>
+    </>
   );
 }
 
@@ -214,13 +218,12 @@ export function MapScreen() {
         )}
       </main></div>
       <TabBar />
-      {s.tappedOn && <DemoTag />}
-      {dp && <DecisionPointSheet id={dp} onClose={() => setDp(null)} />}
+            {dp && <DecisionPointSheet id={dp} onClose={() => setDp(null)} />}
     </>
   );
 }
 
-// ---------- Text view: the same content as the map, as text ----------
+// ---------- Legend: zones, Pause Points and floor lines as text ----------
 export function ListView() {
   const [dp, setDp] = useState<number | null>(null);
   const Section = ({ title, children }: any) => <><h2 className="label" style={{ marginTop: 6 }}>{title}</h2><ul className="card textlist">{children}</ul></>;
@@ -233,12 +236,11 @@ export function ListView() {
       <Header title="Union Station" />
       <div className="scroll"><main className="body" style={{ gap: 10 }}>
         <ZoneChip />
-        <MapTools text />
+        <ViewBar legend />
         <Section title="Zones">{['promenade', 'york', 'bay', 'bremner'].map((id) => <Li key={id} lead={<ZoneShape id={id} />} title={`${zone(id).name} (${ZONE_WORD[id].toLowerCase()} ${zone(id).symbol})${zone(id).observed ? '' : ', not observed'}`} />)}</Section>
-        <Section title="Decision points (measured)">{S.decisionPoints.map((d: any) => <Li key={d.id} lead={<span className="num">{d.id}</span>} title={d.name} onClick={() => setDp(d.id)} />)}</Section>
         <Section title="Pause Points">{S.pausePoints.map((p: any) => <Li key={p.id} lead={<PauseTile id={p.id} size={24} />} title={`${p.id}: ${p.name}`} onClick={() => go(`/union/pause?pp=${p.id}`)} />)}</Section>
         <Section title="Floor lines">{LINE_ORDER.map((id) => <Li key={id} lead={<span style={{ width: 22, height: 6, background: LINE_VAR[id], display: 'block' }} />} title={`${LINE_WORD[id]} (${id})`} />)}</Section>
-        <p className="small muted">Measured Mon Oct 26, 2026 on two routes. Areas marked "not observed" have no data.</p>
+        <p className="small muted">Areas marked "not observed" have no data.</p>
       </main></div>
       <TabBar />
       {dp && <DecisionPointSheet id={dp} onClose={() => setDp(null)} />}
